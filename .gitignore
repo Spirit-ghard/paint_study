@@ -1,0 +1,12 @@
+api_config.local.json
+__pycache__/
+*.pyc
+results/
+
+# vendored runtime environment, rebuild from requirements.txt / driver install
+.deps/
+.gpu-runtime/
+
+# model weights, fetch via ./download_models.sh
+models/big-lama.pt
+models/sam2.1-tiny/model.safetensors

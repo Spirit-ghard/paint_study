@@ -1,0 +1,125 @@
+{
+  "workspace_bbox": [
+    0,
+    0,
+    1000,
+    1000
+  ],
+  "coordinate_system": "bbox normalized 0..1000; pixel_bbox original image xyxy",
+  "objects": [
+    {
+      "id": 1,
+      "label": "红苹果",
+      "bbox": [
+        72,
+        493,
+        310,
+        680
+      ],
+      "keep": true,
+      "pixel_bbox": [
+        91,
+        784,
+        395,
+        1082
+      ],
+      "object_mask": "objects/01_mask.png",
+      "shadow_mask": "shadows/01_mask.png"
+    },
+    {
+      "id": 2,
+      "label": "柠檬",
+      "bbox": [
+        554,
+        706,
+        850,
+        884
+      ],
+      "keep": true,
+      "pixel_bbox": [
+        704,
+        1123,
+        1082,
+        1407
+      ],
+      "object_mask": "objects/02_mask.png",
+      "shadow_mask": "shadows/02_mask.png"
+    },
+    {
+      "id": 3,
+      "label": "青苹果",
+      "bbox": [
+        168,
+        139,
+        436,
+        359
+      ],
+      "keep": false,
+      "pixel_bbox": [
+        213,
+        221,
+        555,
+        572
+      ],
+      "object_mask": "objects/03_mask.png",
+      "shadow_mask": "shadows/03_mask.png"
+    },
+    {
+      "id": 4,
+      "label": "橙子",
+      "bbox": [
+        564,
+        128,
+        850,
+        368
+      ],
+      "keep": false,
+      "pixel_bbox": [
+        717,
+        203,
+        1082,
+        586
+      ],
+      "object_mask": "objects/04_mask.png",
+      "shadow_mask": "shadows/04_mask.png"
+    },
+    {
+      "id": 5,
+      "label": "梨",
+      "bbox": [
+        696,
+        424,
+        916,
+        641
+      ],
+      "keep": false,
+      "pixel_bbox": [
+        885,
+        674,
+        1166,
+        1020
+      ],
+      "object_mask": "objects/05_mask.png",
+      "shadow_mask": "shadows/05_mask.png"
+    },
+    {
+      "id": 6,
+      "label": "猕猴桃",
+      "bbox": [
+        176,
+        742,
+        418,
+        905
+      ],
+      "keep": false,
+      "pixel_bbox": [
+        223,
+        1180,
+        532,
+        1440
+      ],
+      "object_mask": "objects/06_mask.png",
+      "shadow_mask": "shadows/06_mask.png"
+    }
+  ]
+}

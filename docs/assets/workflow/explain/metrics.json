@@ -1,0 +1,459 @@
+{
+  "scene_type": "Controlled synthetic explanatory scene. Known geometric masks supplied to isolate shadow/mask logic; not a VLM/SAM2/real-camera evaluation.",
+  "shape_hw": [
+    480,
+    640
+  ],
+  "P_xy": [
+    227,
+    175
+  ],
+  "apple_distance_at_P": 30.805843353271484,
+  "orange_distance_at_P": 5.0,
+  "direction_xy": [
+    0.7976160033722282,
+    0.6031655752482181
+  ],
+  "initial_owner_at_P": 2,
+  "directional_owner_at_P": 1,
+  "point_selected": true,
+  "knot_initial_candidate_pixels": 1081,
+  "knot_selected_pixels": 0,
+  "point_keep_after_cleanup": true,
+  "prekeep_orange_body_overlap_pixels": 81,
+  "final_keep_orange_body_overlap_pixels": 0,
+  "point_cost_samples": [
+    [
+      {
+        "travel": 0.0,
+        "field_at_P": 30.805843353271484,
+        "penalty": 0.0,
+        "score": 30.805843353271484
+      },
+      {
+        "travel": 4.0,
+        "field_at_P": 26.817214965820312,
+        "penalty": 0.24,
+        "score": 27.05721496582031
+      },
+      {
+        "travel": 8.0,
+        "field_at_P": 22.824979782104492,
+        "penalty": 0.48,
+        "score": 23.304979782104493
+      },
+      {
+        "travel": 12.0,
+        "field_at_P": 18.81719970703125,
+        "penalty": 0.72,
+        "score": 19.53719970703125
+      },
+      {
+        "travel": 16.0,
+        "field_at_P": 14.828713417053223,
+        "penalty": 0.96,
+        "score": 15.788713417053224
+      },
+      {
+        "travel": 20.0,
+        "field_at_P": 10.837072372436523,
+        "penalty": 1.2,
+        "score": 12.037072372436523
+      },
+      {
+        "travel": 24.0,
+        "field_at_P": 6.844048500061035,
+        "penalty": 1.44,
+        "score": 8.284048500061035
+      },
+      {
+        "travel": 28.0,
+        "field_at_P": 2.905708074569702,
+        "penalty": 1.68,
+        "score": 4.585708074569702
+      },
+      {
+        "travel": 32.0,
+        "field_at_P": 0.0,
+        "penalty": 1.92,
+        "score": 1.92
+      },
+      {
+        "travel": 36.0,
+        "field_at_P": 0.0,
+        "penalty": 2.16,
+        "score": 2.16
+      },
+      {
+        "travel": 40.0,
+        "field_at_P": 0.0,
+        "penalty": 2.4,
+        "score": 2.4
+      },
+      {
+        "travel": 44.0,
+        "field_at_P": 0.0,
+        "penalty": 2.6399999999999997,
+        "score": 2.6399999999999997
+      },
+      {
+        "travel": 48.0,
+        "field_at_P": 0.0,
+        "penalty": 2.88,
+        "score": 2.88
+      },
+      {
+        "travel": 52.0,
+        "field_at_P": 0.0,
+        "penalty": 3.12,
+        "score": 3.12
+      },
+      {
+        "travel": 56.0,
+        "field_at_P": 0.0,
+        "penalty": 3.36,
+        "score": 3.36
+      },
+      {
+        "travel": 60.0,
+        "field_at_P": 0.0,
+        "penalty": 3.5999999999999996,
+        "score": 3.5999999999999996
+      },
+      {
+        "travel": 64.0,
+        "field_at_P": 0.0,
+        "penalty": 3.84,
+        "score": 3.84
+      },
+      {
+        "travel": 68.0,
+        "field_at_P": 0.0,
+        "penalty": 4.08,
+        "score": 4.08
+      },
+      {
+        "travel": 72.0,
+        "field_at_P": 0.0,
+        "penalty": 4.32,
+        "score": 4.32
+      },
+      {
+        "travel": 76.0,
+        "field_at_P": 0.0,
+        "penalty": 4.56,
+        "score": 4.56
+      },
+      {
+        "travel": 80.0,
+        "field_at_P": 0.0,
+        "penalty": 4.8,
+        "score": 4.8
+      },
+      {
+        "travel": 84.0,
+        "field_at_P": 0.0,
+        "penalty": 5.04,
+        "score": 5.04
+      },
+      {
+        "travel": 88.0,
+        "field_at_P": 1.616987705230713,
+        "penalty": 5.279999999999999,
+        "score": 6.896987705230712
+      },
+      {
+        "travel": 92.0,
+        "field_at_P": 5.6241559982299805,
+        "penalty": 5.52,
+        "score": 11.14415599822998
+      },
+      {
+        "travel": 96.0,
+        "field_at_P": 9.603385925292969,
+        "penalty": 5.76,
+        "score": 15.363385925292969
+      },
+      {
+        "travel": 100.0,
+        "field_at_P": 13.596490859985352,
+        "penalty": 6.0,
+        "score": 19.59649085998535
+      }
+    ],
+    [
+      {
+        "travel": 0.0,
+        "field_at_P": 5.0,
+        "penalty": 0.0,
+        "score": 5.0
+      },
+      {
+        "travel": 4.0,
+        "field_at_P": 9.005105972290039,
+        "penalty": 0.24,
+        "score": 9.24510597229004
+      },
+      {
+        "travel": 8.0,
+        "field_at_P": 12.994590759277344,
+        "penalty": 0.48,
+        "score": 13.474590759277344
+      },
+      {
+        "travel": 12.0,
+        "field_at_P": 17.006208419799805,
+        "penalty": 0.72,
+        "score": 17.726208419799804
+      },
+      {
+        "travel": 16.0,
+        "field_at_P": 20.99898910522461,
+        "penalty": 0.96,
+        "score": 21.95898910522461
+      },
+      {
+        "travel": 20.0,
+        "field_at_P": 24.98882293701172,
+        "penalty": 1.2,
+        "score": 26.188822937011718
+      },
+      {
+        "travel": 24.0,
+        "field_at_P": 29.009904861450195,
+        "penalty": 1.44,
+        "score": 30.449904861450197
+      },
+      {
+        "travel": 28.0,
+        "field_at_P": 33.00243377685547,
+        "penalty": 1.68,
+        "score": 34.68243377685547
+      },
+      {
+        "travel": 32.0,
+        "field_at_P": 37.01579284667969,
+        "penalty": 1.92,
+        "score": 38.93579284667969
+      },
+      {
+        "travel": 36.0,
+        "field_at_P": 41.00898742675781,
+        "penalty": 2.16,
+        "score": 43.16898742675781
+      },
+      {
+        "travel": 40.0,
+        "field_at_P": 45.00138473510742,
+        "penalty": 2.4,
+        "score": 47.40138473510742
+      },
+      {
+        "travel": 44.0,
+        "field_at_P": 48.9959716796875,
+        "penalty": 2.6399999999999997,
+        "score": 51.6359716796875
+      },
+      {
+        "travel": 48.0,
+        "field_at_P": 52.98884963989258,
+        "penalty": 2.88,
+        "score": 55.86884963989258
+      },
+      {
+        "travel": 52.0,
+        "field_at_P": 57.00252151489258,
+        "penalty": 3.12,
+        "score": 60.122521514892576
+      },
+      {
+        "travel": 56.0,
+        "field_at_P": 60.99576187133789,
+        "penalty": 3.36,
+        "score": 64.35576187133789
+      },
+      {
+        "travel": 60.0,
+        "field_at_P": 64.98907470703125,
+        "penalty": 3.5999999999999996,
+        "score": 68.58907470703124
+      },
+      {
+        "travel": 64.0,
+        "field_at_P": 69.00791931152344,
+        "penalty": 3.84,
+        "score": 72.84791931152344
+      },
+      {
+        "travel": 68.0,
+        "field_at_P": 73.00089263916016,
+        "penalty": 4.08,
+        "score": 77.08089263916015
+      },
+      {
+        "travel": 72.0,
+        "field_at_P": 77.01463317871094,
+        "penalty": 4.32,
+        "score": 81.33463317871093
+      },
+      {
+        "travel": 76.0,
+        "field_at_P": 81.00785827636719,
+        "penalty": 4.56,
+        "score": 85.56785827636719
+      },
+      {
+        "travel": 80.0,
+        "field_at_P": 85.00160217285156,
+        "penalty": 4.8,
+        "score": 89.80160217285156
+      },
+      {
+        "travel": 84.0,
+        "field_at_P": 88.99515533447266,
+        "penalty": 5.04,
+        "score": 94.03515533447266
+      }
+    ]
+  ],
+  "minimum_costs": [
+    {
+      "travel": 32.0,
+      "field_at_P": 0.0,
+      "penalty": 1.92,
+      "score": 1.92
+    },
+    {
+      "travel": 0.0,
+      "field_at_P": 5.0,
+      "penalty": 0.0,
+      "score": 5.0
+    }
+  ],
+  "quantile_example": {
+    "mean": 185.0,
+    "q80": 220.0
+  },
+  "weights_example": {
+    "bright_error": 0.09531017980432493,
+    "dark_error": -0.2876820724517809,
+    "bright_weight": 8.39364694980565,
+    "dark_weight": 0.6952118993564415
+  },
+  "bbox_example": {
+    "bbox_pixels": 10000,
+    "body_pixels": 7860,
+    "extra_table_pixels": 2140
+  },
+  "resize_example": {
+    "table_rgb": [
+      180,
+      160,
+      120
+    ],
+    "object_rgb": [
+      230,
+      140,
+      30
+    ],
+    "mixed_pixel_if_resize_first": [
+      205,
+      150,
+      75
+    ],
+    "mixed_pixel_if_zero_first": [
+      90,
+      80,
+      60
+    ],
+    "mixed_mask_is_unknown": true
+  },
+  "colour_pixel_example": {
+    "P_xy": [
+      899,
+      394
+    ],
+    "raw_rgb": [
+      164,
+      113,
+      73
+    ],
+    "lowpass_rgb": [
+      162.2278594970703,
+      111.65896606445312,
+      71.57918548583984
+    ],
+    "texture_rgb": [
+      1.7721405029296875,
+      1.341033935546875,
+      1.4208145141601562
+    ],
+    "field_rgb": [
+      166.71737670898438,
+      117.52378845214844,
+      77.0255126953125
+    ],
+    "final_rgb": [
+      168,
+      119,
+      78
+    ],
+    "recomputed_background_matches_saved": true
+  },
+  "live_protection_example": {
+    "tracked_apple_pixels": 69284,
+    "tracked_apple_pixels_in_old_erase": 65861,
+    "naive_preserved_fraction": 0.04940534611165637,
+    "actual_preserved_fraction": 1.0
+  },
+  "motion_guard_examples": [
+    {
+      "name": "纯暗化",
+      "reference_rgb": [
+        200.0,
+        140.0,
+        40.0
+      ],
+      "current_rgb": [
+        140.0,
+        98.0,
+        28.0
+      ],
+      "scale": 0.7,
+      "max_rgb_residual": 0.0,
+      "darkening_only": true
+    },
+    {
+      "name": "新灰色前景",
+      "reference_rgb": [
+        200.0,
+        140.0,
+        40.0
+      ],
+      "current_rgb": [
+        100.0,
+        120.0,
+        145.0
+      ],
+      "scale": 0.696078431372549,
+      "max_rgb_residual": 117.15686274509804,
+      "darkening_only": false
+    },
+    {
+      "name": "无法区分的低对比前景",
+      "reference_rgb": [
+        180.0,
+        180.0,
+        180.0
+      ],
+      "current_rgb": [
+        90.0,
+        90.0,
+        90.0
+      ],
+      "scale": 0.5,
+      "max_rgb_residual": 0.0,
+      "darkening_only": true
+    }
+  ]
+}

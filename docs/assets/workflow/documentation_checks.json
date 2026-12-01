@@ -1,0 +1,34 @@
+{
+  "entry": "paint.py",
+  "project_markdown": [
+    "README.md",
+    "WORKFLOW.md"
+  ],
+  "verified_original_functions_and_classes": 31,
+  "source_excerpts_checked": 41,
+  "source_excerpt_files": [
+    "paint.py",
+    "run.sh"
+  ],
+  "first_frame_pixel_identical": true,
+  "online_pixel_comparison_frames": 10,
+  "cli_cache_frames": 3,
+  "private_config_unchanged": true,
+  "required_weights_unchanged": true,
+  "workflow_assets_preserved": true,
+  "unused_local_vlm_removed": true,
+  "historical_results_removed": true,
+  "algorithm_explanation_update": {
+    "verified_at": "2026-11-27T12:09:25.746514+08:00",
+    "runtime_unchanged": true,
+    "archived_originals_unchanged": true,
+    "local_links_checked": 79,
+    "workflow_embedded_images": 26,
+    "new_numbered_explanatory_figures": 11,
+    "new_png_assets": 12,
+    "code_excerpts_match_current_source": true,
+    "controlled_case_values_verified": true,
+    "api_calls": 0,
+    "gpu_inference_runs": 0
+  }
+}

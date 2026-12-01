@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-11-26T12:20:35.902392+08:00",
+  "prompt": "抓取红苹果和柠檬，保留它们，移除其他水果及其阴影",
+  "model": "qwen3.5-35b-a3b",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "image_shape_hwc": [
+    1591,
+    1272,
+    3
+  ],
+  "api_image_wh": [
+    512,
+    640
+  ],
+  "api_requests": 1,
+  "cast_direction_xy": [
+    0.816217474096926,
+    0.5777447836015778
+  ],
+  "mask_margin_pixels": 5,
+  "object_count": 6,
+  "keep_count": 2,
+  "timings": {
+    "vlm_seconds": 1.4655706479970831,
+    "masks_seconds": 5.553848233015742,
+    "background_seconds": 2.218203657976119,
+    "paint_seconds": 0.0026142870192416012,
+    "processing_total_seconds": 9.240236826008186,
+    "stage_saving_seconds": 1.514834730012808
+  },
+  "timing_scope": "processing excludes stage-file saving; final --output encoding is separate",
+  "notes": [
+    "All masks/backgrounds are generated from this input; stage files are never read as inputs.",
+    "Shadow masks are raw per-instance estimates before keep-mask cleanup.",
+    "Color-field PNG is a rounded visualization of the float field.",
+    "JPEG overlays/previews are for inspection; numeric masks and final output are lossless PNG."
+  ]
+}

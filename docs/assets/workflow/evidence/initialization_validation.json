@@ -1,0 +1,1028 @@
+{
+  "created_at": "2026-11-26T12:20:49.908488+08:00",
+  "tracking_precision": "bfloat16",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "image_shape_hwc": [
+    1591,
+    1272,
+    3
+  ],
+  "prompt": "抓取红苹果和柠檬，保留它们，移除其他水果及其阴影",
+  "actual_api_requests": 1,
+  "initialization_wall_seconds": 11.916100222995738,
+  "initialization": {
+    "mode": "fresh",
+    "api_requests": 1,
+    "first_frame_processing": {
+      "vlm_seconds": 1.4655706479970831,
+      "masks_seconds": 5.553848233015742,
+      "background_seconds": 2.218203657976119,
+      "paint_seconds": 0.0026142870192416012,
+      "processing_total_seconds": 9.240236826008186,
+      "stage_saving_seconds": 1.514834730012808
+    },
+    "tracker_startup_seconds": 0.4920188010146376,
+    "initialize_seconds": 11.250662134989398,
+    "tracked_object_ids": [
+      1,
+      2
+    ],
+    "tracking_precision": "bfloat16",
+    "cache_saving_seconds": 0.6651247600093484
+  },
+  "cache_restore_seconds": 0.32891340798232704,
+  "online_frame_count": 52,
+  "online_mean_seconds": 0.13682903353709172,
+  "online_p50_seconds": 0.1418207284878008,
+  "online_p95_seconds": 0.14804724294517654,
+  "online_max_seconds": 0.16863685101270676,
+  "history_lengths": [
+    32,
+    32
+  ],
+  "retained_stream_frames": 1,
+  "moving_target_checks": [
+    {
+      "frame": 1,
+      "at_risk_pixels": 2825,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9939733103745158
+    },
+    {
+      "frame": 2,
+      "at_risk_pixels": 3730,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9940697024824168
+    },
+    {
+      "frame": 3,
+      "at_risk_pixels": 4404,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9936552948927272
+    },
+    {
+      "frame": 4,
+      "at_risk_pixels": 4988,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9934431862106484
+    },
+    {
+      "frame": 5,
+      "at_risk_pixels": 5609,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9930999928423162
+    },
+    {
+      "frame": 6,
+      "at_risk_pixels": 6070,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9928356928356928
+    },
+    {
+      "frame": 7,
+      "at_risk_pixels": 7881,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9912457335446925
+    },
+    {
+      "frame": 8,
+      "at_risk_pixels": 12316,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9911524630401278
+    },
+    {
+      "frame": 9,
+      "at_risk_pixels": 17720,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9902176083050509
+    },
+    {
+      "frame": 10,
+      "at_risk_pixels": 23097,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9897803560484043
+    },
+    {
+      "frame": 11,
+      "at_risk_pixels": 27774,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9875723406373086
+    },
+    {
+      "frame": 12,
+      "at_risk_pixels": 31629,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9870670664980175
+    },
+    {
+      "frame": 13,
+      "at_risk_pixels": 38638,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9875158185101451
+    },
+    {
+      "frame": 14,
+      "at_risk_pixels": 45363,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9864624912993452
+    },
+    {
+      "frame": 15,
+      "at_risk_pixels": 52208,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9849390321802206
+    },
+    {
+      "frame": 16,
+      "at_risk_pixels": 58481,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9865821417403418
+    },
+    {
+      "frame": 17,
+      "at_risk_pixels": 63838,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9872688477951636
+    },
+    {
+      "frame": 18,
+      "at_risk_pixels": 67858,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9867588286327886
+    },
+    {
+      "frame": 19,
+      "at_risk_pixels": 69470,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9843249070842909
+    },
+    {
+      "frame": 20,
+      "at_risk_pixels": 69453,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.984882681088447
+    },
+    {
+      "frame": 21,
+      "at_risk_pixels": 69312,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9876040703052729
+    },
+    {
+      "frame": 22,
+      "at_risk_pixels": 68981,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.987500177958742
+    },
+    {
+      "frame": 23,
+      "at_risk_pixels": 67994,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9865900655565194
+    },
+    {
+      "frame": 24,
+      "at_risk_pixels": 66930,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9870571335106458
+    },
+    {
+      "frame": 25,
+      "at_risk_pixels": 66043,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9871072404371585
+    },
+    {
+      "frame": 26,
+      "at_risk_pixels": 65466,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9885304761633374
+    },
+    {
+      "frame": 27,
+      "at_risk_pixels": 65320,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9862708034280354
+    },
+    {
+      "frame": 28,
+      "at_risk_pixels": 65467,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9897020439018128
+    },
+    {
+      "frame": 29,
+      "at_risk_pixels": 65926,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9887513900373528
+    },
+    {
+      "frame": 30,
+      "at_risk_pixels": 66943,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9888846137403274
+    },
+    {
+      "frame": 31,
+      "at_risk_pixels": 67821,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9888527768274604
+    },
+    {
+      "frame": 32,
+      "at_risk_pixels": 65584,
+      "preserved_fraction": 1.0,
+      "tracker_iou": 0.9894016118679124
+    }
+  ],
+  "new_foreground_checks": [
+    {
+      "frame": 0,
+      "at_risk_pixels": 7544,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 1,
+      "at_risk_pixels": 9224,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 2,
+      "at_risk_pixels": 10852,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 3,
+      "at_risk_pixels": 12435,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 4,
+      "at_risk_pixels": 14098,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 5,
+      "at_risk_pixels": 15827,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 6,
+      "at_risk_pixels": 17496,
+      "preserved_fraction": 1.0
+    },
+    {
+      "frame": 7,
+      "at_risk_pixels": 18985,
+      "preserved_fraction": 1.0
+    }
+  ],
+  "checks": {
+    "online_uses_no_api_or_full_segmentation_shadow_lama": true,
+    "cache_restore_works_without_key": true,
+    "moving_target_preserved": true,
+    "new_foreground_preserved": true,
+    "external_protection_applied": true,
+    "invalid_timestamps_masks_and_shapes_rejected": true,
+    "scene_change_invalidates": true,
+    "corrupt_cache_rejected": true,
+    "bounded_video_history": true,
+    "input_unchanged": true
+  },
+  "frames": [
+    {
+      "scenario": "static",
+      "frame_index": 1,
+      "capture_timestamp": 0.02,
+      "guard_seconds": 0.026778119994560257,
+      "tracking_seconds": 0.07432330399751663,
+      "compositing_seconds": 0.001517442025942728,
+      "processing_seconds": 0.10291272200993262,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 2,
+      "capture_timestamp": 0.04,
+      "guard_seconds": 0.030932047025999054,
+      "tracking_seconds": 0.0740057029761374,
+      "compositing_seconds": 0.001476422999985516,
+      "processing_seconds": 0.10666737600695342,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 3,
+      "capture_timestamp": 0.06,
+      "guard_seconds": 0.024874848983017728,
+      "tracking_seconds": 0.08048909401986748,
+      "compositing_seconds": 0.0015938339929562062,
+      "processing_seconds": 0.10724630000186153,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 4,
+      "capture_timestamp": 0.08,
+      "guard_seconds": 0.026444237009854987,
+      "tracking_seconds": 0.09011139499489218,
+      "compositing_seconds": 0.0014134290104266256,
+      "processing_seconds": 0.11829142499482259,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 5,
+      "capture_timestamp": 0.1,
+      "guard_seconds": 0.02474977998645045,
+      "tracking_seconds": 0.09616946100140922,
+      "compositing_seconds": 0.0014535700029227883,
+      "processing_seconds": 0.1226965419773478,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 6,
+      "capture_timestamp": 0.12,
+      "guard_seconds": 0.024503625987563282,
+      "tracking_seconds": 0.10450807699817233,
+      "compositing_seconds": 0.0012546220095828176,
+      "processing_seconds": 0.13057487798505463,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 7,
+      "capture_timestamp": 0.14,
+      "guard_seconds": 0.028133198007708415,
+      "tracking_seconds": 0.11292746200342663,
+      "compositing_seconds": 0.0016430850082542747,
+      "processing_seconds": 0.14300676400307566,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 8,
+      "capture_timestamp": 0.16,
+      "guard_seconds": 0.024067228980129585,
+      "tracking_seconds": 0.11198786101886071,
+      "compositing_seconds": 0.0019788219942711294,
+      "processing_seconds": 0.13832690598792396,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 9,
+      "capture_timestamp": 0.18,
+      "guard_seconds": 0.028852539020590484,
+      "tracking_seconds": 0.11222819797694683,
+      "compositing_seconds": 0.001534142007585615,
+      "processing_seconds": 0.14290864000213332,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 10,
+      "capture_timestamp": 0.2,
+      "guard_seconds": 0.02566259101149626,
+      "tracking_seconds": 0.11208533099852502,
+      "compositing_seconds": 0.0018749939918052405,
+      "processing_seconds": 0.14021138701355085,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 11,
+      "capture_timestamp": 0.22,
+      "guard_seconds": 0.025635269994381815,
+      "tracking_seconds": 0.11814467399381101,
+      "compositing_seconds": 0.001441436994355172,
+      "processing_seconds": 0.145501430000877,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "static",
+      "frame_index": 12,
+      "capture_timestamp": 0.24,
+      "guard_seconds": 0.02542500599520281,
+      "tracking_seconds": 0.11588021001080051,
+      "compositing_seconds": 0.0019234079809393734,
+      "processing_seconds": 0.14361479599028826,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 13,
+      "capture_timestamp": 0.26,
+      "guard_seconds": 0.027769181004259735,
+      "tracking_seconds": 0.1172109289909713,
+      "compositing_seconds": 0.003104914998402819,
+      "processing_seconds": 0.14860059999045916,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.006463817754589988,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 14,
+      "capture_timestamp": 0.28,
+      "guard_seconds": 0.02882723300717771,
+      "tracking_seconds": 0.11599107697838917,
+      "compositing_seconds": 0.0018691010191105306,
+      "processing_seconds": 0.14743657599319704,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.019658289856226852,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 15,
+      "capture_timestamp": 0.3,
+      "guard_seconds": 0.02807565199327655,
+      "tracking_seconds": 0.11604742100462317,
+      "compositing_seconds": 0.0015159409958869219,
+      "processing_seconds": 0.1462736529938411,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.032283245051575135,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 16,
+      "capture_timestamp": 0.32,
+      "guard_seconds": 0.029363707988522947,
+      "tracking_seconds": 0.11476157800643705,
+      "compositing_seconds": 0.0014494239876512438,
+      "processing_seconds": 0.1461323979892768,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.04628619220199928,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 17,
+      "capture_timestamp": 0.34,
+      "guard_seconds": 0.02532533000339754,
+      "tracking_seconds": 0.11507657199399546,
+      "compositing_seconds": 0.0011732260172720999,
+      "processing_seconds": 0.142067667999072,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.06188219363574814,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 18,
+      "capture_timestamp": 0.36,
+      "guard_seconds": 0.0230948590033222,
+      "tracking_seconds": 0.11540910301846452,
+      "compositing_seconds": 0.0014961889828555286,
+      "processing_seconds": 0.14054796900018118,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.07530765860846708,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 19,
+      "capture_timestamp": 0.38,
+      "guard_seconds": 0.023507690988481045,
+      "tracking_seconds": 0.11306811100803316,
+      "compositing_seconds": 0.0013500219793058932,
+      "processing_seconds": 0.13844574897666462,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.08616034091361663,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 20,
+      "capture_timestamp": 0.4,
+      "guard_seconds": 0.026183036010479555,
+      "tracking_seconds": 0.11503720900509506,
+      "compositing_seconds": 0.0018794289790093899,
+      "processing_seconds": 0.14390683700912632,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.09116253136325621,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 21,
+      "capture_timestamp": 0.42,
+      "guard_seconds": 0.027041793015087023,
+      "tracking_seconds": 0.11013217698200606,
+      "compositing_seconds": 0.0014637680142186582,
+      "processing_seconds": 0.13919159001670778,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.09406587279461548,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 22,
+      "capture_timestamp": 0.44,
+      "guard_seconds": 0.02975060199969448,
+      "tracking_seconds": 0.11318960000062361,
+      "compositing_seconds": 0.0015028260240796953,
+      "processing_seconds": 0.14513080101460218,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0986100601377992,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 23,
+      "capture_timestamp": 0.46,
+      "guard_seconds": 0.0259229080111254,
+      "tracking_seconds": 0.11078916297992691,
+      "compositing_seconds": 0.0013423820200841874,
+      "processing_seconds": 0.13875228198594414,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0995619100720857,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 24,
+      "capture_timestamp": 0.48,
+      "guard_seconds": 0.026439938985276967,
+      "tracking_seconds": 0.11234817001968622,
+      "compositing_seconds": 0.001687858981313184,
+      "processing_seconds": 0.14115430999663658,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.09817993548130152,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 25,
+      "capture_timestamp": 0.5,
+      "guard_seconds": 0.02855381098925136,
+      "tracking_seconds": 0.11266694500227459,
+      "compositing_seconds": 0.0015513850084971637,
+      "processing_seconds": 0.1434681419923436,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.09387868891632482,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 26,
+      "capture_timestamp": 0.52,
+      "guard_seconds": 0.024777599988738075,
+      "tracking_seconds": 0.11200273499707691,
+      "compositing_seconds": 0.0012918460124637932,
+      "processing_seconds": 0.13861072401050478,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0890238559878928,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 27,
+      "capture_timestamp": 0.54,
+      "guard_seconds": 0.024616631999379024,
+      "tracking_seconds": 0.11069870399660431,
+      "compositing_seconds": 0.0012940260057803243,
+      "processing_seconds": 0.13715883399709128,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.08318132940379944,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 28,
+      "capture_timestamp": 0.56,
+      "guard_seconds": 0.025749950989848003,
+      "tracking_seconds": 0.11111804601387121,
+      "compositing_seconds": 0.0018194379808846861,
+      "processing_seconds": 0.13932740199379623,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.07324067067585328,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 29,
+      "capture_timestamp": 0.58,
+      "guard_seconds": 0.02557605502079241,
+      "tracking_seconds": 0.11385786600294523,
+      "compositing_seconds": 0.0017363239894621074,
+      "processing_seconds": 0.1419918310130015,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0625433111633279,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 30,
+      "capture_timestamp": 0.6,
+      "guard_seconds": 0.02917743701254949,
+      "tracking_seconds": 0.1130654189910274,
+      "compositing_seconds": 0.0016344359901268035,
+      "processing_seconds": 0.14463364801486023,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.05311242980604564,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 31,
+      "capture_timestamp": 0.62,
+      "guard_seconds": 0.026412906998302788,
+      "tracking_seconds": 0.1132075060158968,
+      "compositing_seconds": 0.0013960159849375486,
+      "processing_seconds": 0.1415847140015103,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.04577641483133538,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 32,
+      "capture_timestamp": 0.64,
+      "guard_seconds": 0.028090139996493235,
+      "tracking_seconds": 0.11203818098874763,
+      "compositing_seconds": 0.0019997000053990632,
+      "processing_seconds": 0.1430449209874496,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.039316579712453704,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 33,
+      "capture_timestamp": 0.66,
+      "guard_seconds": 0.028551084018545225,
+      "tracking_seconds": 0.1123832669982221,
+      "compositing_seconds": 0.001493110990850255,
+      "processing_seconds": 0.14303856799961068,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.03273726552232267,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 34,
+      "capture_timestamp": 0.68,
+      "guard_seconds": 0.027922551991650835,
+      "tracking_seconds": 0.1132531960029155,
+      "compositing_seconds": 0.0022229519963730127,
+      "processing_seconds": 0.14409914900898002,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.02820502608626389,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 35,
+      "capture_timestamp": 0.7,
+      "guard_seconds": 0.027928030001930892,
+      "tracking_seconds": 0.1109908810176421,
+      "compositing_seconds": 0.001557827985379845,
+      "processing_seconds": 0.1411552909994498,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.02350551595045601,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 36,
+      "capture_timestamp": 0.72,
+      "guard_seconds": 0.032934896007645875,
+      "tracking_seconds": 0.11240881399135105,
+      "compositing_seconds": 0.0014958090032450855,
+      "processing_seconds": 0.14768581598764285,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.018188697279859813,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 37,
+      "capture_timestamp": 0.74,
+      "guard_seconds": 0.030357912997715175,
+      "tracking_seconds": 0.11360672899172641,
+      "compositing_seconds": 0.001765330001944676,
+      "processing_seconds": 0.1464814060018398,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.012338205424349834,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 38,
+      "capture_timestamp": 0.76,
+      "guard_seconds": 0.027978783997241408,
+      "tracking_seconds": 0.11306962702656165,
+      "compositing_seconds": 0.0014916039945092052,
+      "processing_seconds": 0.14311974501470104,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.007180692182086105,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 39,
+      "capture_timestamp": 0.78,
+      "guard_seconds": 0.024702397000510246,
+      "tracking_seconds": 0.11491127000772394,
+      "compositing_seconds": 0.0016796819982118905,
+      "processing_seconds": 0.14192244899459183,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.00596997092675933,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 40,
+      "capture_timestamp": 0.8,
+      "guard_seconds": 0.0277692380186636,
+      "tracking_seconds": 0.11231626299559139,
+      "compositing_seconds": 0.0017704689817037433,
+      "processing_seconds": 0.14257280601304956,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.006137241626508423,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 41,
+      "capture_timestamp": 0.82,
+      "guard_seconds": 0.027410499984398484,
+      "tracking_seconds": 0.11184333101846278,
+      "compositing_seconds": 0.0018292629974894226,
+      "processing_seconds": 0.14171900798100978,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.005762873869927118,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 42,
+      "capture_timestamp": 0.84,
+      "guard_seconds": 0.02726206899387762,
+      "tracking_seconds": 0.11298884899588302,
+      "compositing_seconds": 0.0016186930006369948,
+      "processing_seconds": 0.14261165098287165,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.0050898084352224305,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 43,
+      "capture_timestamp": 0.86,
+      "guard_seconds": 0.026823827996850014,
+      "tracking_seconds": 0.11086490299203433,
+      "compositing_seconds": 0.001561320008477196,
+      "processing_seconds": 0.1398354469856713,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.006742602254171811,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_moving_target",
+      "frame_index": 44,
+      "capture_timestamp": 0.88,
+      "guard_seconds": 0.02726569099468179,
+      "tracking_seconds": 0.11304435000056401,
+      "compositing_seconds": 0.0014720879844389856,
+      "processing_seconds": 0.1424307650013361,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.013628579393842846,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 1,
+      "capture_timestamp": 0.0,
+      "guard_seconds": 0.02747304199147038,
+      "tracking_seconds": 0.06632163899485022,
+      "compositing_seconds": 0.0017625430191401392,
+      "processing_seconds": 0.09634116798406467,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.020645983511888167,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 2,
+      "capture_timestamp": 0.02,
+      "guard_seconds": 0.02656862000003457,
+      "tracking_seconds": 0.07307362899882719,
+      "compositing_seconds": 0.0016998419887386262,
+      "processing_seconds": 0.10192318799090572,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.02074156676888765,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 3,
+      "capture_timestamp": 0.04,
+      "guard_seconds": 0.02682935501798056,
+      "tracking_seconds": 0.08104147398262285,
+      "compositing_seconds": 0.0014410740113817155,
+      "processing_seconds": 0.10979449501610361,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.020681827233262975,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 4,
+      "capture_timestamp": 0.06,
+      "guard_seconds": 0.02698061300907284,
+      "tracking_seconds": 0.09160541000892408,
+      "compositing_seconds": 0.0014355579914990813,
+      "processing_seconds": 0.12055961901205592,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.02056633079772193,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 5,
+      "capture_timestamp": 0.08,
+      "guard_seconds": 0.02544258499983698,
+      "tracking_seconds": 0.0972302709997166,
+      "compositing_seconds": 0.0015435540117323399,
+      "processing_seconds": 0.12490151298698038,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.020590226611971803,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 6,
+      "capture_timestamp": 0.1,
+      "guard_seconds": 0.030233452998800203,
+      "tracking_seconds": 0.10534559501684271,
+      "compositing_seconds": 0.03145964798750356,
+      "processing_seconds": 0.16863685101270676,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.020713688318929467,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 7,
+      "capture_timestamp": 0.12,
+      "guard_seconds": 0.03093386100954376,
+      "tracking_seconds": 0.11455570999532938,
+      "compositing_seconds": 0.002000982000026852,
+      "processing_seconds": 0.1484889870043844,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.020749532040304275,
+      "absent_object_ids": []
+    },
+    {
+      "scenario": "synthetic_new_foreground",
+      "frame_index": 8,
+      "capture_timestamp": 0.14,
+      "guard_seconds": 0.023979429999599233,
+      "tracking_seconds": 0.11262143499334343,
+      "compositing_seconds": 0.0013016530137974769,
+      "processing_seconds": 0.13837200700072572,
+      "api_requests": 0,
+      "background_generations": 0,
+      "tracking_precision": "bfloat16",
+      "trusted_table_changed_fraction": 0.02058624397626349,
+      "absent_object_ids": []
+    }
+  ],
+  "timing_scope": "Includes guard + BF16 resident SAM2 video + full-resolution binary compositing; excludes image decode, file saving, first-frame setup and VLA.",
+  "limitations": [
+    "Synthetic target motion and artificial foreground only; no real robot video was available.",
+    "No 50Hz visual update claim.",
+    "New foreground protection is conservative change detection, not universal robot recognition."
+  ]
+}

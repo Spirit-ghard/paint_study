@@ -1,0 +1,330 @@
+[
+  {
+    "file": "run.sh",
+    "symbol": null,
+    "first_line": 1,
+    "last_line": 9,
+    "code": "#!/usr/bin/env bash\nset -euo pipefail\nproject_dir=\"$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\"\nexport LD_LIBRARY_PATH=\"$project_dir/.gpu-runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nexport PYTHONPATH=\"$project_dir/.deps:$project_dir${PYTHONPATH:+:$PYTHONPATH}\"\nexport PYTHONDONTWRITEBYTECODE=1\nexport OPENBLAS_NUM_THREADS=1\nexport OMP_NUM_THREADS=8\nexec /home/sdcdk/miniconda3/envs/robot_spatial/bin/python \"$project_dir/paint.py\" \"$@\"",
+    "raw_sha256": "091b044299e65362bad10241135f0399557c1e332c17bcef68a23dea5a566f4b"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_image_cli",
+    "first_line": 1132,
+    "last_line": 1132,
+    "code": "image = np.array(ImageOps.exif_transpose(Image.open(args.image)).convert(\"RGB\"))",
+    "raw_sha256": "bc02e6a876db6ef1ce8d7efa2bf2d40e1615ce5567d23e41cab726435932a35c"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "api_config",
+    "first_line": 82,
+    "last_line": 94,
+    "code": "key = (os.environ.get(\"DASHSCOPE_API_KEY\") or settings.get(\"api_key\", \"\")).strip()\nif not key:\n    raise ValueError(\"请在 api_config.local.json 填写 api_key，或设置 DASHSCOPE_API_KEY\")\nmodel = (model or os.environ.get(\"DASHSCOPE_MODEL\") or settings.get(\"model\") or DEFAULT_MODEL).strip()\nbase_url = (base_url or os.environ.get(\"DASHSCOPE_BASE_URL\") or settings.get(\"base_url\") or DEFAULT_BASE_URL).strip().rstrip(\"/\")\nurl = urlsplit(base_url)\nif (url.scheme not in (\"http\", \"https\") or not url.netloc or url.username or url.password\n        or url.query or url.fragment):\n    raise ValueError(\"DASHSCOPE_BASE_URL 必须是有效的兼容接口地址，不含账号、查询参数或片段\")\nif not model:\n    raise ValueError(\"DASHSCOPE_MODEL must be nonempty\")\nendpoint = base_url if base_url.endswith(\"/chat/completions\") else base_url + \"/chat/completions\"\nreturn key, model, endpoint",
+    "raw_sha256": "9c9b8116b53545b90a72131383c677ea57963d3ed85df2a3eeec66e953c551a2"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_image_data_url",
+    "first_line": 100,
+    "last_line": 105,
+    "code": "def _image_data_url(image):\n    picture = Image.fromarray(image)\n    picture.thumbnail((640, 640), Image.Resampling.LANCZOS)\n    buffer = io.BytesIO()\n    picture.save(buffer, format=\"JPEG\", quality=85)\n    return \"data:image/jpeg;base64,\" + base64.b64encode(buffer.getvalue()).decode(\"ascii\")",
+    "raw_sha256": "37b9fc2f37352ec76154c95e90d0a1773307dc767d1e781348fa4e71a79ea54d"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "GROUNDING_PROMPT",
+    "first_line": 37,
+    "last_line": 41,
+    "code": "GROUNDING_PROMPT = \"\"\"完整盘点桌面：逐一输出图中所有物体，包含目标和所有无关物体，不能只输出目标。任务只决定k，不得改变物体列表。\n只输出JSON：{\"o\":[[\"名称\",x1,y1,x2,y2,k]],\"w\":[0,0,1000,1000],\"m\":[]}。\no每行固定6项：简短名称、紧贴物体本体且不含阴影的归一化xyxy坐标(0~1000)、保留标记k。k只能为0或1：任务目标/目的地/必要夹爪障碍=1，无关物体=0。w是桌面矩形。m是任务要求但不存在的物体名称。不要解释。\n任务：\n\"\"\"",
+    "raw_sha256": "adb80ad8d461d7f37d349b6356fac49c41929ea98f73ed8997b298a602610773"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "ground_scene",
+    "first_line": 212,
+    "last_line": 225,
+    "code": "def ground_scene(image, prompt, *, model=None, base_url=None, artifacts=None, preserve_robot=False):\n    key, model, endpoint = api_config(model, base_url)\n    image_url = _image_data_url(image)\n    text = GROUNDING_PROMPT + prompt\n    if preserve_robot:\n        text += (\"\\n额外视觉保护：图中如果可见机器人本体、机械臂或夹爪，也必须逐一列出并设k=1。\"\n                 \"机器人尚未入镜时，不要把它写入缺失目标m。\")\n    with requests.Session() as session:\n        value = _ask(session, endpoint, key, model, image_url, text, 1024)\n    scene = decode_scene(value)\n    if artifacts is not None:\n        artifacts[\"api_input_jpeg\"] = base64.b64decode(image_url.split(\",\", 1)[1])\n        artifacts[\"api_response\"] = {key: value[key] for key in (\"o\", \"w\", \"m\")}\n    return scene",
+    "raw_sha256": "fea667a1f56ca15584050b4b664a5aa8bece9ef0fa8630e9234ac5b1b31e6a57"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_ask",
+    "first_line": 173,
+    "last_line": 181,
+    "code": "payload = {\n    \"model\": model,\n    \"messages\": [{\"role\": \"user\", \"content\": [\n        {\"type\": \"image_url\", \"image_url\": {\"url\": image_url}},\n        {\"type\": \"text\", \"text\": text}]}],\n    \"response_format\": {\"type\": \"json_object\"},\n    \"enable_thinking\": False, \"stream\": False,\n    \"temperature\": 0, \"max_tokens\": max_tokens,\n}",
+    "raw_sha256": "97030d5bab948cbc70dd432167d5abaa587fca26104b176616250fdfd6ace1a8"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_ask",
+    "first_line": 183,
+    "last_line": 185,
+    "code": "response = session.post(endpoint, json=payload,\n    headers={\"Authorization\": \"Bearer \" + key, \"Content-Type\": \"application/json\"},\n    timeout=(10, 90), allow_redirects=False)",
+    "raw_sha256": "b74b6c9cb33e39e39eabae83140c85207785d99a256fca97258fdf8831b35209"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "decode_scene",
+    "first_line": 158,
+    "last_line": 169,
+    "code": "def decode_scene(value):\n    \"\"\"Expand the compact API response; the rest of the pipeline stays unchanged.\"\"\"\n    if not isinstance(value, dict) or not isinstance(value.get(\"o\"), list):\n        raise ValueError(\"VLM must return the complete object list o\")\n    objects = []\n    for row in value[\"o\"]:\n        if (not isinstance(row, list) or len(row) != 6\n                or type(row[5]) is not int or row[5] not in (0, 1)):\n            raise ValueError(\"VLM object rows must contain name, four coordinates, and a 0/1 keep flag\")\n        objects.append({\"label\": row[0], \"bbox\": row[1:5], \"keep\": bool(row[5])})\n    return parse_scene(json.dumps({\"objects\": objects, \"workspace_bbox\": value.get(\"w\"),\n                                   \"missing_targets\": value.get(\"m\")}, ensure_ascii=False))",
+    "raw_sha256": "4c0b8c482dd5503b5a4ab50459d051a886619f4c0b91f8280d82e7903c1eee3e"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "pixel_box",
+    "first_line": 228,
+    "last_line": 233,
+    "code": "def pixel_box(box, shape):\n    _check_box(box)\n    h, w = shape[:2]\n    a = np.asarray(box, dtype=float) * [w / 1000, h / 1000, w / 1000, h / 1000]\n    return [int(np.floor(a[0])), int(np.floor(a[1])),\n            min(w, int(np.ceil(a[2]))), min(h, int(np.ceil(a[3])))]",
+    "raw_sha256": "7bcd9ac64614bcb1a8771a4d3897a1fbffb01f8b6020eb6020264dd40c7f29ca"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "segment_objects",
+    "first_line": 236,
+    "last_line": 267,
+    "code": "def segment_objects(image, scene, model_path, device=\"cuda:0\"):\n    from transformers import Sam2Model\n\n    device = require_cuda(device)\n    model = Sam2Model.from_pretrained(str(model_path)).to(device).eval()\n    inputs = outputs = None\n    try:\n        boxes = [pixel_box(item[\"bbox\"], image.shape) for item in scene[\"objects\"]]\n        # SAM2's documented preprocessing: square resize, ImageNet normalization,\n        # and independent x/y box scaling. Native torch avoids a torchvision\n        # binary dependency on the existing custom CUDA PyTorch environment.\n        h, w = image.shape[:2]\n        side = model.config.image_size\n        pixels = torch.from_numpy(image.copy()).permute(2, 0, 1)[None].float().to(device) / 255\n        pixels = functional.interpolate(pixels, (side, side), mode=\"bilinear\",\n                                         align_corners=False, antialias=True)\n        mean = pixels.new_tensor([0.485, 0.456, 0.406])[None, :, None, None]\n        std = pixels.new_tensor([0.229, 0.224, 0.225])[None, :, None, None]\n        scaled_boxes = torch.tensor([boxes], dtype=torch.float32, device=device)\n        scaled_boxes *= scaled_boxes.new_tensor([side / w, side / h, side / w, side / h])\n        inputs = {\"pixel_values\": (pixels - mean) / std, \"input_boxes\": scaled_boxes}\n        with torch.inference_mode():\n            outputs = model(**inputs, multimask_output=False)\n        logits = functional.interpolate(outputs.pred_masks[0].float(), (h, w),\n                                         mode=\"bilinear\", align_corners=False)\n        result = (logits[:, 0] > 0).cpu().numpy()\n        if result.shape != (len(boxes), *image.shape[:2]) or any(not m.any() for m in result):\n            raise ValueError(\"Segmentation failed to produce a nonempty mask for each object\")\n        return result\n    finally:\n        del outputs, inputs, model\n        _release_cuda()",
+    "raw_sha256": "642560ef05d6d68b402fed4c67c106afddaaeaba99d5f9ce33757c3d461306e1"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 320,
+    "last_line": 328,
+    "code": "candidate = cv2.morphologyEx(candidate.astype(np.uint8), cv2.MORPH_CLOSE,\n                              cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))).astype(bool)\ncount, components, stats, _ = cv2.connectedComponentsWithStats(candidate.astype(np.uint8))\nnearby = expand(foreground, max(6, round(sw * 0.025)))\nselected = np.zeros((sh, sw), bool)\nfor label in range(1, count):\n    part = components == label\n    if stats[label, cv2.CC_STAT_AREA] >= 20 and np.any(part & nearby):\n        selected |= part",
+    "raw_sha256": "af3aef9374b6f42ca60592b9e490b14202c505e43d979a245ae33622a89ec0b1"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "build_task_masks",
+    "first_line": 375,
+    "last_line": 427,
+    "code": "def build_task_masks(image, scene, object_masks, *, details=None):\n    h, w = image.shape[:2]\n    if object_masks.shape != (len(scene[\"objects\"]), h, w) or object_masks.dtype != np.bool_:\n        raise ValueError(\"Object masks must be boolean NxHxW in original image coordinates\")\n    x1, y1, x2, y2 = pixel_box(scene[\"workspace_bbox\"], image.shape)\n    workspace = np.zeros((h, w), bool)\n    workspace[y1:y2, x1:x2] = True\n    shadows, direction = estimate_shadows(image, object_masks, workspace)\n    margin = max(2, round(min(h, w) * 0.004))\n    all_objects = ~workspace | expand(np.any(object_masks | shadows, axis=0), margin)\n    keep = np.zeros((h, w), bool)\n    kept_bodies = np.zeros((h, w), bool)\n    unwanted_bodies = np.zeros((h, w), bool)\n    cleanup_radius = max(3, round(min(h, w) * 0.008))\n    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * cleanup_radius + 1,) * 2)\n    for item, obj, shadow in zip(scene[\"objects\"], object_masks, shadows):\n        if item[\"keep\"]:\n            if direction is not None:\n                ys, xs = np.nonzero(obj)\n                reach = 1.8 * max(xs.max() - xs.min() + 1, ys.max() - ys.min() + 1)\n                support = obj.copy()\n                body = obj.astype(np.uint8)\n                for travel in np.arange(margin, reach, max(4, w // 160)):\n                    dx, dy = np.asarray(direction) * travel\n                    support |= cv2.warpAffine(body, np.float32([[1, 0, dx], [0, 1, dy]]),\n                        (w, h), flags=cv2.INTER_NEAREST).astype(bool)\n                shadow = shadow & expand(support, margin)\n            # Remove narrow attribution spurs and keep only substantial shadow\n            # components attached to this body. Otherwise a neighbor's stem or\n            # disconnected shadow fragment can accidentally become protected.\n            smooth = cv2.morphologyEx(shadow.astype(np.uint8), cv2.MORPH_OPEN, kernel).astype(bool)\n            count, labels = cv2.connectedComponents(smooth.astype(np.uint8))\n            attached = expand(obj, margin * 3)\n            clean = np.zeros((h, w), bool)\n            for i in range(1, count):\n                component = labels == i\n                if np.any(component & attached):\n                    clean |= component\n            keep |= expand(obj | clean, margin)\n            kept_bodies |= obj\n        else:\n            unwanted_bodies |= obj\n    # Shadow attribution must never preserve the physical body of a distractor.\n    keep &= ~expand(unwanted_bodies, margin)\n    keep |= expand(kept_bodies, margin)\n    # Cover all detected non-table content; protection determines what survives.\n    # In particular, unprotected/ambiguous shadow fragments are still erased.\n    erase = all_objects & workspace & ~keep\n    if details is not None:\n        details.update({\"shadow_masks\": shadows, \"workspace\": workspace,\n                        \"cast_direction_xy\": direction.tolist() if direction is not None else None,\n                        \"margin_pixels\": margin})\n    return {\"all_objects\": all_objects, \"erase\": erase, \"keep\": keep}",
+    "raw_sha256": "ca6e310592d56d5b23aac6aacd559af06ec0efaa81669b1d3dd0b10a5dba4dc1"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "build_background",
+    "first_line": 501,
+    "last_line": 513,
+    "code": "visible = image.copy()\nvisible[all_objects_mask] = 0\nh, w = image.shape[:2]\nscale = min(1, max_side / max(h, w))\nsh, sw = max(1, round(h * scale)), max(1, round(w * scale))\nresized = cv2.resize(visible, (sw, sh), interpolation=cv2.INTER_AREA)\nmask = cv2.resize(all_objects_mask.astype(np.float32), (sw, sh),\n                  interpolation=cv2.INTER_AREA) > 0\nph, pw = (-sh) % 8, (-sw) % 8\nresized = np.pad(resized, ((0, ph), (0, pw), (0, 0)), mode=\"symmetric\")\nmask = np.pad(mask, ((0, ph), (0, pw)), mode=\"symmetric\")\ntensor = torch.from_numpy(np.ascontiguousarray(resized.transpose(2, 0, 1))).float()[None] / 255\nmask_tensor = torch.from_numpy(mask.astype(np.float32))[None, None]",
+    "raw_sha256": "654ba4d49205a83c69391ce33b9a7b8d3d67bc31cf783570ee20c5404619b980"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "build_background",
+    "first_line": 514,
+    "last_line": 521,
+    "code": "with torch.inference_mode():\n    prediction = model(tensor.to(device), mask_tensor.to(device))\noutput = prediction[0, :, :sh, :sw].permute(1, 2, 0).cpu().numpy()\noutput = np.clip(np.rint(output * 255), 0, 255).astype(np.uint8)\ncanvas = cv2.resize(output, (w, h), interpolation=cv2.INTER_CUBIC)\nraw = paint(image, background=canvas, erase_mask=all_objects_mask,\n            keep_mask=np.zeros((h, w), bool))\nbackground, color_field = match_table_appearance(image, raw, all_objects_mask)",
+    "raw_sha256": "0e1580b0eb7b27e0f7c5ac5cacdac5d6a6b30c85115892f5e7c61b9486e39806"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "table_color_field",
+    "first_line": 433,
+    "last_line": 478,
+    "code": "def table_color_field(image, valid, grid_width=160):\n    h,w=image.shape[:2]\n    gh,gw=round(h*grid_width/w),grid_width\n    weight=cv2.resize(valid.astype(np.float32),(gw,gh),interpolation=cv2.INTER_AREA)\n    numerator=cv2.resize(image.astype(np.float32)*valid[:,:,None],(gw,gh),interpolation=cv2.INTER_AREA)\n    weight=cv2.GaussianBlur(weight,(0,0),1.5)\n    numerator=cv2.GaussianBlur(numerator,(0,0),1.5)\n    observed=numerator/np.maximum(weight[:,:,None],1e-8)\n    known=weight>=0.6\n    if known.sum()<30:\n        raise ValueError('Too few trusted table samples to estimate illumination')\n    yy,xx=np.mgrid[-1:1:complex(gh),-1:1:complex(gw)]\n    design=np.stack([np.ones_like(xx),xx,yy,xx*xx,xx*yy,yy*yy],axis=-1)\n    a=design[known]; b=observed[known]\n    weights=np.ones(len(b))\n    for _ in range(4):\n        root=np.sqrt(weights)[:,None]\n        coef=np.linalg.lstsq(a*root,b*root,rcond=None)[0]\n        err=np.linalg.norm(a@coef-b,axis=1)\n        scale=max(1,float(np.median(err)))\n        weights=np.minimum(1,1.5*scale/np.maximum(err,1e-6))\n    base=design@coef\n    residual=observed-base\n    unknown=~known\n    ids=np.full((gh,gw),-1,int)\n    ids[unknown]=np.arange(unknown.sum())\n    rows=[];cols=[];values=[]\n    rhs=np.zeros((int(unknown.sum()),3))\n    for y,x in zip(*np.nonzero(unknown)):\n        i=ids[y,x];degree=0\n        for dy,dx in [(0,-1),(0,1),(-1,0),(1,0)]:\n            ny,nx=y+dy,x+dx\n            if ny<0 or nx<0 or ny>=gh or nx>=gw:\n                continue\n            degree+=1\n            if known[ny,nx]:\n                rhs[i]+=residual[ny,nx]\n            else:\n                rows.append(i);cols.append(ids[ny,nx]);values.append(-1.)\n        # Small smooth-surface prior prevents unstable long extrapolation at edges.\n        rows.append(i);cols.append(i);values.append(degree+0.005)\n    if unknown.any():\n        matrix=coo_matrix((values,(rows,cols)),shape=(int(unknown.sum()),)*2).tocsr()\n        residual[unknown]=spsolve(matrix,rhs)\n    field=cv2.resize((base+residual).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)\n    return np.clip(field,0,255)",
+    "raw_sha256": "c50f1b1bca2583269d749dc8fda8fbfbf432efb0e735c93e4176c634003cfa98"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "match_table_appearance",
+    "first_line": 481,
+    "last_line": 489,
+    "code": "def match_table_appearance(image, empty_background, remove, texture_sigma=24, grid_width=160):\n    valid=~remove\n    field=table_color_field(image,valid,grid_width=grid_width)\n    generated=empty_background.astype(np.float32)\n    texture=generated-cv2.GaussianBlur(generated,(0,0),texture_sigma)\n    candidate=np.clip(np.rint(field+texture),0,255).astype(np.uint8)\n    result=image.copy()\n    result[remove]=candidate[remove]\n    return result,field",
+    "raw_sha256": "49a0ba663df4a1d9e6ee4cbd2db1e3be6ced57cf86d13647abc7892c59ca7506"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "paint",
+    "first_line": 532,
+    "last_line": 548,
+    "code": "def paint(image, *, background, erase_mask, keep_mask):\n    \"\"\"Replace erase_mask pixels with background, with keep_mask taking priority.\n\n    All geometry, expansion and shadows must be resolved by the mask producer.\n    No model loading, tracking, resizing, randomness or I/O. Inputs stay unchanged.\n    Same function is used for offline augmentation and live cached-background use.\n    \"\"\"\n    check_image(image)\n    check_image(background, \"background\")\n    if background.shape != image.shape:\n        raise ValueError(\"background must be aligned and have the same shape as image\")\n    check_mask(erase_mask, image.shape[:2], \"erase_mask\")\n    check_mask(keep_mask, image.shape[:2], \"keep_mask\")\n    remove = erase_mask & ~keep_mask\n    result = image.copy()\n    cv2.copyTo(background, remove.astype(np.uint8), result)\n    return result",
+    "raw_sha256": "4857dcaef6c05849fc7fe121285338c9d02a43f63c1b7641ecdfd95fa669b7ef"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "PreparedScene",
+    "first_line": 554,
+    "last_line": 564,
+    "code": "@dataclass\nclass PreparedScene:\n    \"\"\"First-frame products shared by single-image and streaming inference.\"\"\"\n    scene: dict\n    objects: np.ndarray\n    masks: dict\n    background: np.ndarray\n    result: np.ndarray\n    mask_details: dict\n    timings: dict\n    model: str",
+    "raw_sha256": "86bae9ad0a7aa177836447b064aedf7705f1bfc8c897dbd96e596c62b5fe62eb"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "process",
+    "first_line": 615,
+    "last_line": 618,
+    "code": "def process(image, prompt, device=\"cuda:0\", *, model=None, base_url=None, stages_dir=None):\n    \"\"\"Return RGB uint8 of the same size; only image and task prompt are needed.\"\"\"\n    return prepare_scene(image, prompt, device, model=model, base_url=base_url,\n                         stages_dir=stages_dir).result",
+    "raw_sha256": "337430b7258579c690c8d5bbc7e6cbfbcc2075f315023af0bfbf5e015edb7797"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor.initialize",
+    "first_line": 861,
+    "last_line": 903,
+    "code": "def initialize(self, image, prompt, *, timestamp=None, stages_dir=None, cache_dir=None):\n    \"\"\"Return the first cleaned frame; all masks/backgrounds are generated here.\"\"\"\n    check_image(image)\n    timestamp = self._timestamp(timestamp)\n    if cache_dir is not None:\n        _check_new_folder(cache_dir)\n    self.invalidate(\"initialization in progress\")\n    self._drop_tracker()\n    start = perf_counter()\n    prepared = prepare_scene(image, prompt, self.device, model=self.model,\n                             base_url=self.base_url, stages_dir=stages_dir,\n                             preserve_robot=True)\n    self.prompt = prompt\n    self.scene = prepared.scene\n    self.model = prepared.model\n    self._cache = {\n        \"reference\": image.copy(), \"background\": prepared.background.copy(),\n        \"erase\": prepared.masks[\"erase\"].copy(),\n        \"keep\": prepared.masks[\"keep\"].copy(),\n        \"workspace\": prepared.mask_details[\"workspace\"].copy(),\n        \"all_objects\": prepared.masks[\"all_objects\"].copy(),\n        \"objects\": prepared.objects.copy(),\n    }\n    self.margin = prepared.mask_details[\"margin_pixels\"]\n    tracker_start = perf_counter()\n    self._start_tracking()\n    tracker_seconds = perf_counter() - tracker_start\n    self._last_timestamp = timestamp\n    self._ready = True\n    self._invalid_reason = \"\"\n    self.initialization_report = {\n        \"mode\": \"fresh\", \"api_requests\": 1,\n        \"first_frame_processing\": dict(prepared.timings),\n        \"tracker_startup_seconds\": tracker_seconds,\n        \"initialize_seconds\": perf_counter() - start,\n        \"tracked_object_ids\": list(self._safe_ids),\n        \"tracking_precision\": self.tracking_precision,\n    }\n    if cache_dir is not None:\n        save_start = perf_counter()\n        self.save_cache(cache_dir)\n        self.initialization_report[\"cache_saving_seconds\"] = perf_counter() - save_start\n    return prepared.result",
+    "raw_sha256": "2b2a818d0679982fcfb1cda8d4dbfea2ede481135667b8e232fe389bafa5b4e5"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor.save_cache",
+    "first_line": 1008,
+    "last_line": 1022,
+    "code": "def save_cache(self, folder):\n    if not self._ready:\n        raise SceneChangedError(\"Only an initialized scene can be saved\")\n    folder = _check_new_folder(folder)\n    folder.mkdir(parents=True, exist_ok=True)\n    data_path = folder / \"scene_cache.npz\"\n    np.savez_compressed(data_path, **self._cache)\n    manifest = {\n        \"cache_version\": CACHE_VERSION, \"created_at\": datetime.now().astimezone().isoformat(),\n        \"prompt\": self.prompt, \"model\": self.model, \"scene\": self.scene,\n        \"image_shape_hwc\": list(self._cache[\"reference\"].shape), \"margin_pixels\": self.margin,\n        \"data_sha256\": hashlib.sha256(data_path.read_bytes()).hexdigest(),\n        \"assumptions\": \"Fixed camera, static distractors and stable illumination; dynamic protectors are updated per frame.\",\n    }\n    (folder / \"manifest.json\").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + \"\\n\")",
+    "raw_sha256": "caab86589a7e79b5ea4c4adec6bad118199556c9b383cbcd8477e0f6fceda440"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor._start_tracking",
+    "first_line": 905,
+    "last_line": 921,
+    "code": "def _start_tracking(self):\n    self._frame_index = 0\n    self._last_timestamp = None\n    self._safe_ids = [i + 1 for i, item in enumerate(self.scene[\"objects\"]) if item[\"keep\"]]\n    masks = self._cache[\"objects\"][[i - 1 for i in self._safe_ids]]\n    self._tracker = (_StreamingTracker(self._cache[\"reference\"], masks, self._safe_ids,\n                                        self.device, self._tracking_dtype) if self._safe_ids else None)\n    h, w = self._cache[\"reference\"].shape[:2]\n    self._guard_size = (min(640, w), max(1, round(h * min(640, w) / w)))\n    self._reference_small = self._small(self._cache[\"reference\"])\n    self._reference_float = self._reference_small.astype(np.float32)\n    self._reference_energy = np.maximum(np.einsum(\n        \"ijk,ijk->ij\", self._reference_float, self._reference_float), 1)\n    self._reference_luma = cv2.cvtColor(self._reference_small, cv2.COLOR_RGB2GRAY).astype(np.float32)\n    trusted = self._cache[\"workspace\"] & ~self._cache[\"all_objects\"]\n    self._trusted_small = cv2.resize(trusted.astype(np.uint8), self._guard_size,\n                                      interpolation=cv2.INTER_NEAREST).astype(bool)",
+    "raw_sha256": "d1649b6a672d62e9a42c7831936d301924c60c06cb7420607cea4111445650fd"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_StreamingTracker.__init__",
+    "first_line": 730,
+    "last_line": 759,
+    "code": "def __init__(self, image, masks, object_ids, device, dtype):\n    from transformers import Sam2VideoModel\n    from transformers.models.sam2_video.modeling_sam2_video import Sam2VideoInferenceSession\n\n    self.device = device\n    self.dtype = dtype\n    self.height, self.width = image.shape[:2]\n    self.object_ids = list(object_ids)\n    self.model = Sam2VideoModel.from_pretrained(\n        str(ROOT / \"models/sam2.1-tiny\"), local_files_only=True).to(device, dtype=dtype).eval()\n    self.side = self.model.config.image_size\n    # HF stores historical frames/outputs in dictionaries. Keep only the\n    # bounded history consumed by memory attention, plus the seed frame.\n    self.history_size = max(32, self.model.config.num_maskmem * 2,\n                            self.model.config.max_object_pointers_in_encoder + 2)\n    self.session = Sam2VideoInferenceSession(\n        video_height=self.height, video_width=self.width,\n        inference_device=device, inference_state_device=device,\n        video_storage_device=device, dtype=dtype,\n        max_vision_features_cache_size=1)\n    for object_id, mask in zip(object_ids, masks):\n        tensor = torch.from_numpy(mask.copy()).to(device, dtype=torch.float32)[None, None]\n        # Video mask prompts use image_size (1024), not decoder size (256).\n        tensor = functional.interpolate(tensor, (self.side, self.side), mode=\"bilinear\",\n                                        align_corners=False, antialias=True)\n        obj_idx = self.session.obj_id_to_idx(object_id)\n        self.session.add_mask_inputs(obj_idx, 0, (tensor >= 0.5).float())\n    self.session.obj_with_new_inputs = list(object_ids)\n    self._predict(image, 0)\n    torch.cuda.synchronize(torch.device(device))",
+    "raw_sha256": "a4986e1bb67fe938b80b2661b7d7e3817dc9a803e8800eb32cfb0b2aa83451db"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_StreamingTracker._pixels",
+    "first_line": 761,
+    "last_line": 768,
+    "code": "def _pixels(self, image):\n    pixels = torch.from_numpy(image.copy()).permute(2, 0, 1)[None].to(\n        self.device, dtype=torch.float32) / 255\n    pixels = functional.interpolate(pixels, (self.side, self.side), mode=\"bilinear\",\n                                     align_corners=False, antialias=True)\n    mean = pixels.new_tensor([0.485, 0.456, 0.406])[None, :, None, None]\n    std = pixels.new_tensor([0.229, 0.224, 0.225])[None, :, None, None]\n    return ((pixels - mean) / std)[0].to(self.dtype)",
+    "raw_sha256": "8764791a591fbaf32be52da62d4f818d0d9ffe046edd1bae0c387df0bb3d27bf"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_StreamingTracker._predict",
+    "first_line": 770,
+    "last_line": 781,
+    "code": "@torch.inference_mode()\ndef _predict(self, image, frame_index):\n    outputs = self.model(inference_session=self.session, frame_idx=frame_index,\n                         frame=self._pixels(image))\n    logits = functional.interpolate(outputs.pred_masks.float(),\n                                     (self.height, self.width),\n                                     mode=\"bilinear\", align_corners=False)\n    masks = (logits[:, 0] > 0).cpu().numpy()\n    if masks.shape != (len(self.object_ids), self.height, self.width):\n        raise RuntimeError(\"SAM2 video returned incompatible object masks\")\n    self._prune(frame_index)\n    return masks",
+    "raw_sha256": "62c6d675136396bf1a76982babfb0a8769bf17392d69af5f9fb15ac9b3e40e72"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "_StreamingTracker._prune",
+    "first_line": 783,
+    "last_line": 798,
+    "code": "def _prune(self, frame_index):\n    # Explicit absolute frame indices are essential after pruning; HF's\n    # default next index is len(processed_frames), which would be wrong.\n    for key in list(self.session.processed_frames):\n        if key != frame_index:\n            del self.session.processed_frames[key]\n    cutoff = frame_index - self.history_size + 1\n    for obj_idx in self.session.output_dict_per_obj:\n        history = self.session.output_dict_per_obj[obj_idx][\"non_cond_frame_outputs\"]\n        for key in list(history):\n            if key < cutoff:\n                del history[key]\n        tracked = self.session.frames_tracked_per_obj[obj_idx]\n        for key in list(tracked):\n            if key != 0 and key < cutoff:\n                del tracked[key]",
+    "raw_sha256": "3d5d78a9328aa52d88e663e0cb4764b62019484656ef0da246bff8ac22505101"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor._small",
+    "first_line": 923,
+    "last_line": 925,
+    "code": "def _small(self, image):\n    return cv2.GaussianBlur(cv2.resize(image, self._guard_size,\n                                       interpolation=cv2.INTER_AREA), (5, 5), 0)",
+    "raw_sha256": "cf2233ea7e6914f9f13475be03be3c7514538b4dec60419471ab877078901392"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor._motion_guard",
+    "first_line": 927,
+    "last_line": 948,
+    "code": "def _motion_guard(self, image):\n    small = self._small(image)\n    delta = np.max(np.abs(small.astype(np.int16) - self._reference_small.astype(np.int16)), axis=2)\n    luma = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY).astype(np.float32)\n    # This is change detection, not semantic recognition of new robot parts.\n    changed = (delta > 28) | ((luma < self._reference_luma * 0.88)\n                             & (self._reference_luma - luma > 10))\n    fraction = float(changed[self._trusted_small].mean()) if self._trusted_small.any() else 0.0\n    if fraction > 0.5:\n        self.invalidate(\"More than half of the trusted tabletop changed; camera/scene/lighting may have changed\")\n        raise SceneChangedError(self._invalid_reason + \"; initialize again\")\n    # A new cast shadow can darken an old distractor without changing its\n    # colour identity. Do not restore that distractor as \"new foreground\".\n    current = small.astype(np.float32)\n    scale = np.einsum(\"ijk,ijk->ij\", current, self._reference_float) / self._reference_energy\n    residual = np.max(np.abs(current - self._reference_float * scale[:, :, None]), axis=2)\n    darkening_only = (scale > 0.2) & (scale < 1) & (residual < 12)\n    changed = expand((delta > 28) & ~darkening_only, 2)\n    h, w = image.shape[:2]\n    guard = cv2.resize(changed.astype(np.uint8), (w, h),\n                       interpolation=cv2.INTER_NEAREST).astype(bool)\n    return guard & self._cache[\"erase\"], fraction",
+    "raw_sha256": "197d717860f4deddcfb8e77ccffa913d1704ce5092ec7ac1654a015f4a48c2b8"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor.process_frame",
+    "first_line": 950,
+    "last_line": 1006,
+    "code": "def process_frame(self, image, *, timestamp=None, protect_mask=None, details=None):\n    \"\"\"Return current cleaned RGB; no I/O, API calls, LaMa or full shadow fitting.\n\n    Optional protect_mask can carry a current robot mask from another sensor\n    or segmentation system. It is not required for first-frame initialization.\n    Pass monotonically increasing capture timestamps when available.\n    \"\"\"\n    start = perf_counter()\n    if not self._ready:\n        raise SceneChangedError(self._invalid_reason + \"; initialize or load a valid cache\")\n    check_image(image)\n    if image.shape != self._cache[\"reference\"].shape:\n        raise ValueError(\"Frame size changed; initialize again with the new camera geometry\")\n    timestamp = self._timestamp(timestamp)\n    if timestamp is not None and self._last_timestamp is not None and timestamp <= self._last_timestamp:\n        raise ValueError(\"Capture timestamps must increase; stale/out-of-order frame rejected\")\n    if protect_mask is not None:\n        check_mask(protect_mask, image.shape[:2], \"protect_mask\")\n    if details is not None and not isinstance(details, dict):\n        raise ValueError(\"details must be a dict or None\")\n    guard, changed_fraction = self._motion_guard(image)\n    guard_end = perf_counter()\n    next_index = self._frame_index + 1\n    try:\n        masks = (self._tracker.update(image, next_index) if self._tracker is not None\n                 else np.zeros((0, *image.shape[:2]), dtype=bool))\n    except Exception:\n        self.invalidate(\"Video tracking failed; its state cannot be reused\")\n        raise\n    tracked = expand(np.any(masks, axis=0), self.margin) if len(masks) else np.zeros(image.shape[:2], bool)\n    keep = tracked | guard\n    if protect_mask is not None:\n        keep |= protect_mask\n    tracking_end = perf_counter()\n    result = paint(image, background=self._cache[\"background\"],\n                   erase_mask=self._cache[\"erase\"], keep_mask=keep)\n    end = perf_counter()\n    self._frame_index = next_index\n    if timestamp is not None:\n        self._last_timestamp = timestamp\n    self.last_report = {\n        \"frame_index\": next_index, \"capture_timestamp\": timestamp,\n        \"guard_seconds\": guard_end - start,\n        \"tracking_seconds\": tracking_end - guard_end,\n        \"compositing_seconds\": end - tracking_end,\n        \"processing_seconds\": end - start,\n        \"api_requests\": 0, \"background_generations\": 0,\n        \"tracking_precision\": self.tracking_precision,\n        \"trusted_table_changed_fraction\": changed_fraction,\n        \"absent_object_ids\": [i for i, mask in zip(self._safe_ids, masks) if not mask.any()],\n    }\n    if details is not None:\n        details.update({\"tracked_masks\": masks, \"tracked_keep\": tracked,\n                        \"motion_guard\": guard, \"keep\": keep,\n                        \"erase\": self._cache[\"erase\"] & ~keep})\n    self.last_report[\"processing_seconds\"] = perf_counter() - start\n    return result",
+    "raw_sha256": "9273490fb116c65e7c6bcb3f4f38c83f34c200a9283e9bb7902868b8f700bcdd"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor.load_cache",
+    "first_line": 1024,
+    "last_line": 1069,
+    "code": "@classmethod\ndef load_cache(cls, folder, device=\"cuda:0\", *, precision=\"auto\"):\n    \"\"\"Restore first-frame products offline; seed a new resident video tracker.\"\"\"\n    start = perf_counter()\n    folder = Path(folder)\n    manifest = json.loads((folder / \"manifest.json\").read_text())\n    if manifest.get(\"cache_version\") != CACHE_VERSION:\n        raise ValueError(\"Unsupported visual cache version\")\n    data_path = folder / \"scene_cache.npz\"\n    if hashlib.sha256(data_path.read_bytes()).hexdigest() != manifest.get(\"data_sha256\"):\n        raise ValueError(\"Visual cache checksum mismatch\")\n    scene = parse_scene(json.dumps(manifest[\"scene\"], ensure_ascii=False))\n    with np.load(data_path, allow_pickle=False) as values:\n        cache = {key: values[key] for key in (\n            \"reference\", \"background\", \"erase\", \"keep\", \"workspace\", \"all_objects\", \"objects\")}\n    check_image(cache[\"reference\"])\n    check_image(cache[\"background\"])\n    shape = cache[\"reference\"].shape\n    if cache[\"background\"].shape != shape or list(shape) != manifest[\"image_shape_hwc\"]:\n        raise ValueError(\"Visual cache image shapes do not match\")\n    for key in (\"erase\", \"keep\", \"workspace\", \"all_objects\"):\n        check_mask(cache[key], shape[:2], key)\n    if cache[\"objects\"].dtype != np.bool_ or cache[\"objects\"].shape != (len(scene[\"objects\"]), *shape[:2]):\n        raise ValueError(\"Visual cache object masks do not match scene\")\n    margin = manifest.get(\"margin_pixels\")\n    if type(margin) is not int or not 1 <= margin <= max(shape[:2]):\n        raise ValueError(\"Visual cache has an invalid mask margin\")\n    if not isinstance(manifest.get(\"prompt\"), str) or not manifest[\"prompt\"].strip():\n        raise ValueError(\"Visual cache has no valid task prompt\")\n    instance = cls(device, model=manifest.get(\"model\"), precision=precision)\n    instance._cache, instance.scene, instance.margin = cache, scene, margin\n    instance.prompt = manifest[\"prompt\"]\n    try:\n        instance._start_tracking()\n    except Exception:\n        instance.close()\n        raise\n    instance._ready = True\n    instance._invalid_reason = \"\"\n    instance.initialization_report = {\n        \"mode\": \"restored_cache\", \"api_requests\": 0, \"background_generations\": 0,\n        \"initialize_seconds\": perf_counter() - start,\n        \"tracked_object_ids\": list(instance._safe_ids),\n        \"tracking_precision\": instance.tracking_precision,\n    }\n    return instance",
+    "raw_sha256": "039c3c1753343a7911c2969724296f2310ad9af9b2c4b383857eb2b252c81504"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor.invalidate",
+    "first_line": 1071,
+    "last_line": 1073,
+    "code": "def invalidate(self, reason=\"Camera, task or distractor layout changed\"):\n    self._ready = False\n    self._invalid_reason = str(reason)",
+    "raw_sha256": "b91cc323d929b9fae81facadc9d7573e8e6ec2fda5a801340d71163fe2c40257"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "VisualPreprocessor.close",
+    "first_line": 1081,
+    "last_line": 1084,
+    "code": "def close(self):\n    self.invalidate(\"VisualPreprocessor is closed\")\n    self._drop_tracker()\n    self._cache = None",
+    "raw_sha256": "0fdad18e5c9117fef5e37f1f52899ddfb695a8164122c19ac004cd9dbd77156f"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 281,
+    "last_line": 297,
+    "code": "h, w = image.shape[:2]\nsw = min(640, w)\nsh = max(8, round(h * sw / w))\nsize = (sw, sh)\nrgb = cv2.resize(image, size, interpolation=cv2.INTER_AREA).astype(np.float32)\nrgb = cv2.GaussianBlur(rgb, (0, 0), 2)\nmasks = np.stack([cv2.resize(m.astype(np.uint8), size,\n                  interpolation=cv2.INTER_NEAREST).astype(bool) for m in object_masks])\nroi = cv2.resize(workspace.astype(np.uint8), size,\n                 interpolation=cv2.INTER_NEAREST).astype(bool)\nforeground = np.any(masks, axis=0)\nvisible = roi & ~expand(foreground, 5)\nif visible.sum() < 100:\n    raise ValueError(\"Not enough visible tabletop to estimate shadows\")\nyy, xx = np.mgrid[-1:1:complex(sh), -1:1:complex(sw)]\ndesign = np.stack([np.ones_like(xx), xx, yy, xx * xx, xx * yy, yy * yy], axis=-1)\nluma = np.maximum(rgb @ np.array([0.2126, 0.7152, 0.0722]), 1)",
+    "raw_sha256": "8dd77ae8edd94020a50f24274e3f5b713fabba343c015e9c2ccd7d2f838e2a84"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 299,
+    "last_line": 309,
+    "code": "rows, values = [], []\nfor y in range(0, sh, 24):\n    for x in range(0, sw, 24):\n        valid = visible[y:y + 24, x:x + 24]\n        if valid.sum() < 50:\n            continue\n        rows.append(design[y:y + 24, x:x + 24][valid].mean(axis=0))\n        values.append(np.log(np.quantile(luma[y:y + 24, x:x + 24][valid], 0.8)))\nif len(rows) < 12:\n    raise ValueError(\"Too little distributed tabletop for automatic shadow estimation\")\na, b = np.array(rows), np.array(values)",
+    "raw_sha256": "41c4f08f11ceee2ef7a7936222c52f6b8edad443239d6520439a8ce41dc77efa"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 310,
+    "last_line": 317,
+    "code": "weights = np.ones(len(b))\nfor _ in range(12):\n    root = np.sqrt(weights)\n    coef = np.linalg.lstsq(a * root[:, None], b * root, rcond=None)[0]\n    error = b - a @ coef\n    # Asymmetric robust fit favors illuminated table over shadow-darkened cells.\n    weights = np.where(error >= 0, 0.8, 0.2) / np.maximum(np.abs(error), 0.035)\npredicted = np.exp(design @ coef)",
+    "raw_sha256": "8605571d74d1529d6beb9f71c092f17eb2c7da5b13902894217414c40d675c8b"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 318,
+    "last_line": 319,
+    "code": "ratio = luma / np.maximum(predicted, 1)\ncandidate = (ratio < 0.85) & roi & ~foreground",
+    "raw_sha256": "de647d9f32387418f73bd99b2846826aacc945818d70e8b5a8b9c44b950921d0"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 333,
+    "last_line": 343,
+    "code": "labels = np.zeros((sh, sw), np.int16)\nfor i, mask in enumerate(masks, 1):\n    labels[mask] = i\ndistance, indices = distance_transform_edt(labels == 0, return_indices=True)\nnearest = labels[tuple(indices)]\ndirections = []\nfor i, mask in enumerate(masks, 1):\n    sy, sx = np.nonzero(selected & (nearest == i))\n    oy, ox = np.nonzero(mask)\n    if len(sx) >= 30:\n        vector = np.array([sx.mean() - ox.mean(), sy.mean() - oy.mean()])",
+    "raw_sha256": "1076d76be260eb898fc0a4a012c1c916e193833b37292fc3609dc68f668b4318"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 344,
+    "last_line": 349,
+    "code": "        length = np.linalg.norm(vector)\n        if length > 3:\n            directions.append(vector / length)\nif directions:\n    direction = np.median(directions, axis=0)\n    direction /= max(np.linalg.norm(direction), 1e-6)",
+    "raw_sha256": "e03d9685328928174c0e9399bb820a1cae0f639e3b8da38a8f0bf8fc204c1ca2"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 350,
+    "last_line": 363,
+    "code": "best_score = np.full((sh, sw), np.inf, np.float32)\nfor i, mask in enumerate(masks, 1):\n    ys, xs = np.nonzero(mask)\n    reach = 1.8 * max(xs.max() - xs.min() + 1, ys.max() - ys.min() + 1)\n    field = distance_transform_edt(~mask).astype(np.float32)\n    score = field.copy()\n    for travel in np.arange(4, reach, 4):\n        dx, dy = direction * travel\n        translated = cv2.warpAffine(field, np.float32([[1, 0, dx], [0, 1, dy]]),\n            (sw, sh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=10000)\n        np.minimum(score, translated + 0.06 * travel, out=score)\n    better = score < best_score\n    nearest[better] = i\n    best_score[better] = score[better]",
+    "raw_sha256": "5c156ba85c0fad9ca611ec49b27e994265a965d54af88ecfd94deeeeac2bf384"
+  },
+  {
+    "file": "paint.py",
+    "symbol": "estimate_shadows",
+    "first_line": 364,
+    "last_line": 372,
+    "code": "shadows = []\nfor i, mask in enumerate(masks, 1):\n    ys, xs = np.nonzero(mask)\n    reach = 1.8 * max(xs.max() - xs.min() + 1, ys.max() - ys.min() + 1)\n    part = selected & (nearest == i) & (distance < reach)\n    part = expand(part, 4) & roi & ~foreground\n    shadows.append(cv2.resize(part.astype(np.uint8), (w, h),\n                              interpolation=cv2.INTER_NEAREST).astype(bool))\nreturn np.stack(shadows), direction if directions else None",
+    "raw_sha256": "97c5f7768a6201651ae42a9738642e86f439eecaa74166bc5001ec85ec66391e"
+  }
+]

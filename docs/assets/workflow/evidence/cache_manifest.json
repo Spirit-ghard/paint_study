@@ -1,0 +1,85 @@
+{
+  "cache_version": 1,
+  "created_at": "2026-11-26T12:20:37.053340+08:00",
+  "prompt": "抓取红苹果和柠檬，保留它们，移除其他水果及其阴影",
+  "model": "qwen3.5-35b-a3b",
+  "scene": {
+    "objects": [
+      {
+        "label": "红苹果",
+        "bbox": [
+          72,
+          493,
+          310,
+          680
+        ],
+        "keep": true
+      },
+      {
+        "label": "柠檬",
+        "bbox": [
+          554,
+          706,
+          850,
+          884
+        ],
+        "keep": true
+      },
+      {
+        "label": "青苹果",
+        "bbox": [
+          168,
+          139,
+          436,
+          359
+        ],
+        "keep": false
+      },
+      {
+        "label": "橙子",
+        "bbox": [
+          564,
+          128,
+          850,
+          368
+        ],
+        "keep": false
+      },
+      {
+        "label": "梨",
+        "bbox": [
+          696,
+          424,
+          916,
+          641
+        ],
+        "keep": false
+      },
+      {
+        "label": "猕猴桃",
+        "bbox": [
+          176,
+          742,
+          418,
+          905
+        ],
+        "keep": false
+      }
+    ],
+    "workspace_bbox": [
+      0,
+      0,
+      1000,
+      1000
+    ],
+    "missing_targets": []
+  },
+  "image_shape_hwc": [
+    1591,
+    1272,
+    3
+  ],
+  "margin_pixels": 5,
+  "data_sha256": "c12e78801317177628447882e97b16571ca7022a2f094b1dbb5215b99a91a483",
+  "assumptions": "Fixed camera, static distractors and stable illumination; dynamic protectors are updated per frame."
+}
